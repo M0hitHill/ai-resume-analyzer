@@ -4,7 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from backend.app.routes.analyze_route import router
 
 app = FastAPI(
-    title="ResumeIQ API",
+    title="AI Resume Analyzer API",
     description="AI-powered resume analysis API",
     version="1.0.0",
 )
@@ -18,7 +18,7 @@ app.add_middleware(
         "http://localhost:5501",
     ],
     allow_credentials=False,
-    allow_methods=["POST", "GET"],
+    allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )
 
