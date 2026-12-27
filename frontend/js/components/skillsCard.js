@@ -1,48 +1,22 @@
-export function createSkillsCard(skills) {
-  const technicalSkills = skills.technical_skills
-    .map(
-      (skill) =>
-        `<span class="tag">
-        ${skill}
-      </span>`,
-    )
-    .join("");
+import { escapeHtml } from "../utils/helpers.js";
 
-  const softSkills = skills.soft_skills
-    .map(
-      (skill) =>
-        `<span class="tag soft-tag">
-        ${skill}
-      </span>`,
-    )
-    .join("");
+export function createSkillsCard(skills = {}) {
+  const technicalSkills = Array.isArray(skills.technical_skills)
+    ? skills.technical_skills
+    : [];
+  const softSkills = Array.isArray(skills.soft_skills)
+    ? skills.soft_skills
+    : [];
+
+  const renderTags = (items, className = "") =>
+    items.map((skill) => `<span class="tag ${className}">${escapeHtml(skill)}</span>`).join("");
 
   return `
-<div class="result-card">
-
-  <h2>
-    Technical Skills
-  </h2>
-
-  <div class="tag-container">
-
-    ${technicalSkills}
-
-  </div>
-
-
-
-  <h2 class="soft-skills-title">
-    Soft Skills
-  </h2>
-
-  <div class="tag-container">
-
-    ${softSkills}
-
-  </div>
-
-</div>
-
-`;
+    <div class="result-card">
+      <h2>Technical Skills</h2>
+      <div class="tag-container">${renderTags(technicalSkills)}</div>
+      <h2 class="soft-skills-title">Soft Skills</h2>
+      <div class="tag-container">${renderTags(softSkills, "soft-tag")}</div>
+    </div>
+  `;
 }
