@@ -1,289 +1,154 @@
-# AI Resume Analyzer
+# ResumeIQ — AI Resume Analyzer
 
-AI-powered ATS Resume Analyzer built with FastAPI, modular frontend architecture, and Google Gemini AI.
+ResumeIQ is a learning project that compares a text-based PDF resume with a job description and uses Google Gemini to generate structured feedback.
 
-This project analyzes resumes against job descriptions and generates:
+> **Project status:** Early development. The API and interface are implemented, but this repository does not yet include automated tests, a hosted demo, OCR for scanned PDFs, authentication, or persistent analysis history. Review the limitations below before using it with real personal data.
 
-* ATS compatibility scores
-* Skill matching analysis
-* Missing skill detection
-* AI-generated recommendations
-* Resume summaries
+## What it currently does
 
-The application is designed with scalable backend and frontend architecture principles.
+- Accepts a PDF resume and a job description.
+- Extracts selectable text from the PDF with PyMuPDF.
+- Sends the extracted text and job description to Google Gemini.
+- Requests an ATS-style score, summary, technical and soft skills, matched/missing skills, experience details, and recommendations.
+- Displays the score, summary, skills, and recommendations in a browser interface.
+- Deletes the temporary uploaded PDF after processing.
 
----
+The ATS score is an AI-generated estimate for guidance. It is **not** a real ATS result, hiring decision, or guarantee of interview selection.
 
-# Features
+## Tech stack
 
-## Resume Analysis
+| Layer | Technology |
+|---|---|
+| Backend API | Python, FastAPI, Uvicorn |
+| PDF text extraction | PyMuPDF |
+| AI | Google Gemini API (`google-genai`) |
+| Configuration | `python-dotenv` |
+| Frontend | HTML, CSS, Vanilla JavaScript (ES modules) |
 
-* Upload PDF resumes
-* Extract resume text from PDFs
-* Analyze resumes against job descriptions
-* Generate ATS-style compatibility score
+## Repository structure
 
-## AI-Powered Insights
-
-* Resume summarization
-* Skill extraction
-* Missing skill detection
-* AI-generated improvement recommendations
-
-## Frontend
-
-* Responsive modern dashboard UI
-* Component-based frontend architecture
-* Loading states and error handling
-* Animated SaaS-style interface
-* Modular CSS architecture
-
-## Backend
-
-* FastAPI backend architecture
-* Modular services and routes
-* Environment variable management
-* AI service separation
-* Structured API layer
-
----
-
-# Tech Stack
-
-## Backend
-
-* Python
-* FastAPI
-* Google Gemini API
-* PyMuPDF
-* python-dotenv
-
-## Frontend
-
-* HTML5
-* CSS3
-* Vanilla JavaScript
-
-## Architecture
-
-* Modular frontend system
-* Component-based rendering
-* API abstraction layer
-* UI state management structure
-
----
-
-# Project Structure
-
-```bash
+```text
 ai-resume-analyzer/
-│
 ├── backend/
 │   ├── app/
+│   │   ├── main.py
 │   │   ├── routes/
 │   │   ├── services/
-│   │   ├── prompts/
-│   │   └── main.py
-│
+│   │   └── prompts/
+│   ├── requirements.txt
+│   └── .env.example
 ├── frontend/
+│   ├── index.html
 │   ├── js/
 │   │   ├── api/
 │   │   ├── components/
 │   │   ├── config/
 │   │   ├── state/
 │   │   └── utils/
-│   │
-│   ├── styles/
-│   │   ├── base.css
-│   │   ├── layout.css
-│   │   ├── components.css
-│   │   ├── utilities.css
-│   │   ├── animations.css
-│   │   └── themes.css
-│   │
-│   ├── index.html
-│   └── app.js
-│
-├── uploads/
-├── .env
+│   └── styles/
 ├── .gitignore
-├── requirements.txt
 └── README.md
 ```
 
----
+## Run locally
 
-# API Endpoint
+### Requirements
 
-## Analyze Resume
+- Python 3.10 or newer
+- A Google Gemini API key
+- A modern browser
+- VS Code Live Server (or another local static server) for the frontend
 
-```http
-POST /analyze
-```
+### Set up the backend
 
-### Form Data
-
-| Field           | Type     |
-| --------------- | -------- |
-| resume          | PDF File |
-| job_description | String   |
-
----
-
-# Example Response
-
-```json
-{
-  "candidate_name": "John Doe",
-  "ats_score": 82,
-  "summary": "Backend developer with FastAPI experience.",
-  "matched_skills": [
-    "Python",
-    "FastAPI",
-    "REST APIs"
-  ],
-  "missing_skills": [
-    "Docker",
-    "AWS"
-  ],
-  "recommendations": [
-    "Add Docker projects",
-    "Highlight backend architecture experience"
-  ]
-}
-```
-
----
-
-# Installation
-
-## Clone Repository
-
-```bash
-git clone https://github.com/M0hitHill/ai-resume-analyzer.git
-```
-
-## Navigate To Project
-
-```bash
-cd ai-resume-analyzer
-```
-
-## Create Virtual Environment
+From the repository root:
 
 ```bash
 python -m venv .venv
 ```
 
-## Activate Virtual Environment
+Activate the environment:
 
-### macOS/Linux
-
+**macOS / Linux**
 ```bash
 source .venv/bin/activate
 ```
 
-### Windows
-
-```bash
-.venv\Scripts\activate
+**Windows PowerShell**
+```powershell
+.venv\Scripts\Activate.ps1
 ```
 
----
-
-# Install Dependencies
+Install dependencies:
 
 ```bash
-pip install -r requirements.txt
+pip install -r backend/requirements.txt
 ```
 
----
-
-# Environment Variables
-
-Create `.env` file in root directory:
+Create `backend/.env` using `backend/.env.example` and add your API key:
 
 ```env
-GOOGLE_API_KEY=your_google_gemini_api_key
+GOOGLE_API_KEY=your_gemini_api_key
+GEMINI_MODEL=gemini-2.5-flash
 ```
 
----
+Never commit your real API key or any uploaded resumes.
 
-# Run Backend
+Start the API from the repository root:
 
 ```bash
 uvicorn backend.app.main:app --reload
 ```
 
----
+The API runs at `http://127.0.0.1:8000`.
 
-# Run Frontend
+- Health check: `GET http://127.0.0.1:8000/health`
+- Interactive API docs: `http://127.0.0.1:8000/docs`
+- Resume analysis: `POST http://127.0.0.1:8000/analyze` (multipart form fields: `resume` and `job_description`)
 
-Open:
+### Run the frontend
 
-```txt
-frontend/index.html
-```
+Open `frontend/index.html` using VS Code Live Server. The development frontend is configured to call `http://127.0.0.1:8000`.
 
-with Live Server.
+For a different API host, set `globalThis.RESUMEIQ_API_URL` before the frontend modules load, or update `frontend/js/config/api.js` for your deployment.
 
----
+## Current input constraints
 
-# Current Development Goals
+- PDF files only.
+- Maximum PDF size: 5 MB.
+- Job description: 50–10,000 characters at the API layer.
+- The PDF must contain selectable text. Scanned image-only PDFs are not supported because OCR has not been implemented.
+- Password-protected or unreadable PDFs are rejected.
 
-* JWT authentication
-* Resume history system
-* PostgreSQL integration
-* Docker deployment
-* Async processing pipeline
-* Drag-and-drop uploads
-* ATS analytics dashboard
-* Resume version tracking
+## Privacy and security notes
 
----
+- The uploaded PDF is written to a unique temporary file and removed after analysis.
+- Resume text and the job description are sent to the configured Google Gemini API for processing. Do not upload sensitive documents unless you understand and accept the provider's data handling terms.
+- Keep `GOOGLE_API_KEY` in a local environment file. Do not expose it in frontend JavaScript.
+- The API currently has no authentication, rate limiting, or production deployment configuration. Do not expose this development server publicly as-is.
 
-# Future Improvements
+## Known limitations / roadmap
 
-* React frontend migration
-* Authentication system
-* User dashboards
-* Resume history database
-* AI interview preparation tools
-* Multi-resume comparison
-* Advanced ATS scoring engine
-* Cloud deployment
+- [ ] Automated backend and frontend tests
+- [ ] OCR support for scanned resumes
+- [ ] Better structured validation of AI output
+- [ ] Rate limiting and authentication before public deployment
+- [ ] Persistent user accounts and analysis history
+- [ ] Deployment configuration and a live demo
+- [ ] Screenshots and a walkthrough video
+- [ ] Accessibility and browser compatibility review
 
----
+## Contributing
 
-# Screenshots
+Issues and pull requests are welcome. Please describe the change, steps to reproduce any bug, and relevant test results.
 
-Add screenshots here after UI completion.
+## Author
 
----
+**Mohit Hill**
 
-# Demo Video
+- GitHub: [@M0hitHill](https://github.com/M0hitHill)
+- LinkedIn: Add your public LinkedIn profile URL here.
 
-Add demo video link here.
+## License
 
----
-
-# Security Notes
-
-* `.env` is ignored using `.gitignore`
-* API keys are never hardcoded
-* Uploaded resumes are excluded from Git tracking
-
----
-
-# Author
-
-## Mohit Hill
-
-* GitHub: [https://github.com/M0hitHill](https://github.com/M0hitHill)
-* LinkedIn: [https://linkedin.com/in/YOUR-LINK](https://linkedin.com/in/YOUR-LINK)
-
----
-
-# License
-
-MIT License
+This project is licensed under the MIT License. See [LICENSE](LICENSE).
