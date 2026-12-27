@@ -147,7 +147,6 @@ Issues and pull requests are welcome. Please describe the change, steps to repro
 **Mohit Hill**
 
 - GitHub: [@M0hitHill](https://github.com/M0hitHill)
-- LinkedIn: Add your public LinkedIn profile URL here.
 
 ## License
 
