@@ -1,11 +1,10 @@
-export function createSummaryCard(summary) {
+import { escapeHtml } from "../utils/helpers.js";
+
+export function createSummaryCard(summary = "") {
   return `
-    <div class="result-card">
-
+    <div class="result-card full-width">
       <h2>Summary</h2>
-
-      <p>${summary}</p>
-
+      <p>${escapeHtml(summary)}</p>
     </div>
   `;
 }
